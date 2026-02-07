@@ -14,10 +14,19 @@ dotenv.config();
 connectDB();
 
 const app = express();
+app.set("trust proxy", 1);
 
 /* ✅ Middlewares */
 app.use(cors());
-app.use(express.json()); // IMPORTANT for JSON body parsing
+app.use(express.json());
+
+/* ✅ Health Check */
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "CRM Backend API is running 🚀"
+  });
+});
 
 /* ✅ Routes */
 app.use("/api/auth", authRoutes);
@@ -31,6 +40,6 @@ app.use(notFound);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-});
+app.listen(PORT, () =>
+  console.log(`🚀 Server running on port ${PORT}`)
+);
